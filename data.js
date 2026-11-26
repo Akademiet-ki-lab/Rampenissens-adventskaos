@@ -288,11 +288,11 @@ window.RAMPENISSE_DATA = {
     /* ----------------------- DESEMBER (24 luker) ----------------------- */
     desember: [
       {
-        dag: 1, type: "gate", tittel: "Gåten om det hvite",
-        sporsmal: "Jeg faller, men blir aldri skadet. Hva er jeg?",
-        svar: ["snø", "snøen"],
-        hint: "Det er hvitt og kaldt, og du kan lage en mann av det.",
-        seier: "Snø. Ja. Du leste det på himmelen, antar jeg."
+        dag: 1, type: "gate", tittel: "Gåten du etterlater",
+        sporsmal: "Jo flere du tar, desto flere etterlater du bak deg. Hva er det?",
+        svar: ["fotspor", "fotsporet", "spor", "sporet", "fotavtrykk", "fotavtrykket"],
+        hint: "Du lager dem når du går i nysnø. Nissen setter mange på taket ditt i jula.",
+        seier: "Fotspor. Jeg har tusenvis av dem på samvittigheten. Mest i snøen din."
       },
       {
         dag: 2, type: "memory", tittel: "Minnekaos", rader: 3, kolonner: 4,
@@ -314,11 +314,11 @@ window.RAMPENISSE_DATA = {
         seier: "Låsen åpnet seg. Jeg skal klage til leverandøren."
       },
       {
-        dag: 5, type: "gate", tittel: "Gåten om gulroten",
-        sporsmal: "Jeg står ute hele vinteren, har gulrot til nese og smelter når våren kommer. Hvem er jeg?",
-        svar: ["snømann", "snømannen", "snøgubbe"],
-        hint: "Du lager meg av tre store snøballer.",
-        seier: "Snømann. Han er ingen venn av meg. Han stjal gulroten min."
+        dag: 5, type: "gate", tittel: "Gåten uten kropp",
+        sporsmal: "Jeg snakker uten munn og hører uten ører. Jeg har ingen kropp, men jeg blir levende av lyd. Hva er jeg?",
+        svar: ["ekko", "ekkoet", "echo"],
+        hint: "Rop ned i en dyp dal eller et stort, tomt rom. Så kommer jeg tilbake.",
+        seier: "Ekko. Jeg ropte navnet ditt i en kjeller i flere dager. Svaret kom tilbake hver gang."
       },
       {
         dag: 6, type: "memory", tittel: "Nissens minnespill", rader: 3, kolonner: 4,
@@ -340,11 +340,11 @@ window.RAMPENISSE_DATA = {
         seier: "Du knakk koden på rekordtid. Jeg later som om jeg ikke er imponert."
       },
       {
-        dag: 9, type: "gate", tittel: "Gåten i stua",
-        sporsmal: "Hva har mange kuler, men ingen kan spille med dem, og står midt i stua i desember?",
-        svar: ["juletre", "juletreet", "gran", "grantre", "grana"],
-        hint: "Det er grønt og får en stjerne på toppen.",
-        seier: "Juletreet. Selvsagt. Ikke at jeg ikke visste det."
+        dag: 9, type: "gate", tittel: "Gåten du ødelegger",
+        sporsmal: "Jeg er borte i det øyeblikket du sier navnet mitt. Hva er jeg?",
+        svar: ["stillhet", "stillheten", "taushet", "tausheten", "stille"],
+        hint: "Du vil helst ha meg når du skal sove, og jeg forsvinner når du roper.",
+        seier: "Stillhet. Du sa det høyt, og så var den borte. Elegant, på en irriterende måte."
       },
       {
         dag: 10, type: "memory", tittel: "Stort minnespill", rader: 4, kolonner: 4,
