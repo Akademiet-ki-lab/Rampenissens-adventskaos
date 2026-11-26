@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rampenissens Adventskaos</title>
+  <meta name="description" content="Rampenissens Adventskaos – en adventskalender med gåter, memory, kakefangst og kodeknekking.">
+  <meta name="theme-color" content="#0a1630">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎅%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-modus="desember">
+
+  <a class="hopp" href="#kalender">Hopp til kalenderen</a>
+
+  <!-- Snøfnugg som daler ned i bakgrunnen (lages av script.js) -->
+  <div class="snoe" id="snoe" aria-hidden="true"></div>
+
+  <header class="topp">
+    <p class="topp-over">🎄 Adventskalender 🎄</p>
+    <h1>Rampenissens Adventskaos</h1>
+
+    <div class="modus" role="group" aria-label="Velg kalender">
+      <button type="button" class="modus-knapp" id="modus-desember" aria-pressed="true">Desember-kalender (24 luker)</button>
+      <button type="button" class="modus-knapp" id="modus-test" aria-pressed="false">Test-verksted (10 prøveluker)</button>
+    </div>
+
+    <p class="status" id="status"></p>
+    <p class="testdato" id="testdato" hidden></p>
+
+    <div class="verktoy">
+      <button type="button" class="liten-knapp" id="lyd-knapp" aria-pressed="false">🔇 Lyd av</button>
+      <button type="button" class="liten-knapp" id="nullstill-knapp">↺ Nullstill fremgang</button>
+    </div>
+  </header>
+
+  <main class="hoved">
+
+    <section class="kalender-panel" aria-labelledby="kalender-tittel">
+      <div class="kalender-topp">
+        <h2 id="kalender-tittel">Lukene</h2>
+        <p class="fremgang" id="fremgang"></p>
+      </div>
+      <div class="kalender" id="kalender"></div>
+    </section>
+
+    <aside class="stue" aria-label="Stua med rampenissen og juletreet">
+      <div class="boble boble-hoved" id="boble-hoved" role="status" aria-live="polite">
+        <p class="boble-tekst"></p>
+      </div>
+
+      <div class="rom">
+        <div class="lyslenke" aria-hidden="true"></div>
+        <div class="vindu" aria-hidden="true"></div>
+        <div class="gulv" aria-hidden="true"></div>
+        <div class="teppe" aria-hidden="true"></div>
+
+        <div class="tre" id="tre" role="img" aria-label="Juletre">
+          <svg class="tre-svg" viewBox="0 0 200 260" aria-hidden="true">
+            <rect x="89" y="234" width="22" height="26" rx="3" fill="#6b4226"/>
+            <polygon points="100,108 10,238 190,238" fill="#1b6b3f" stroke="#1b6b3f" stroke-width="8" stroke-linejoin="round"/>
+            <polygon points="100,58 28,176 172,176" fill="#238a4f" stroke="#238a4f" stroke-width="8" stroke-linejoin="round"/>
+            <polygon points="100,20 46,106 154,106" fill="#2da35e" stroke="#2da35e" stroke-width="8" stroke-linejoin="round"/>
+            <g class="tre-lys">
+              <circle cx="78" cy="88" r="2.6"/><circle cx="124" cy="70" r="2.6"/>
+              <circle cx="60" cy="150" r="2.6"/><circle cx="140" cy="132" r="2.6"/>
+              <circle cx="40" cy="214" r="2.6"/><circle cx="160" cy="196" r="2.6"/>
+              <circle cx="100" cy="222" r="2.6"/><circle cx="102" cy="150" r="2.6"/>
+            </g>
+            <polygon class="tre-stjerne" id="tre-stjerne" points="100,1 103.2,9.6 112.4,10 105.2,15.7 107.6,24.5 100,19.5 92.4,24.5 94.8,15.7 87.6,10 96.8,9.6"/>
+          </svg>
+          <div class="pynt-lag" id="pynt-lag" aria-hidden="true"></div>
+        </div>
+
+        <div class="gaver" aria-hidden="true">
+          <span class="gave gave-1"></span>
+          <span class="gave gave-2"></span>
+          <span class="gave gave-3"></span>
+        </div>
+
+        <div class="nisse-boks" id="nisse-hoved"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="bunn">
+    <p>Laget med ❄️ og litt kaos. Fremgangen din lagres i nettleseren.</p>
+  </footer>
+
+  <!-- Vinduet som åpnes når man klikker på en luke -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-tittel">
+    <div class="modal-topp">
+      <h2 id="modal-tittel">Luke</h2>
+      <button type="button" class="lukk" id="modal-lukk" aria-label="Lukk vinduet">✕</button>
+    </div>
+    <div class="modal-innhold">
+      <div class="modal-nisse-rad">
+        <div class="modal-nisse" id="nisse-modal"></div>
+        <div class="boble boble-modal" id="boble-modal" role="status" aria-live="polite">
+          <p class="boble-tekst"></p>
+        </div>
+      </div>
+      <div class="spill-boks" id="spill-boks"></div>
+    </div>
+  </dialog>
+
+  <!-- Bekreftelse før fremgang nullstilles -->
+  <dialog class="modal modal-liten" id="bekreft" aria-labelledby="bekreft-tittel">
+    <div class="modal-topp">
+      <h2 id="bekreft-tittel">Nullstille fremgang?</h2>
+    </div>
+    <div class="modal-innhold">
+      <p id="bekreft-tekst"></p>
+      <div class="knapperad">
+        <button type="button" class="knapp sekundaer" id="bekreft-nei">Nei, behold</button>
+        <button type="button" class="knapp fare" id="bekreft-ja">Ja, nullstill</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Rampenissen som SVG. Humør byttes med data-humor: glad, lur, overrasket, trist, jubel -->
+  <template id="nisse-mal">
+    <svg class="nisse" viewBox="0 0 120 160" data-humor="glad" role="img" aria-label="Rampenissen">
+      <ellipse cx="60" cy="157" rx="46" ry="5" fill="rgba(0,0,0,.28)"/>
+      <path d="M16 158 Q16 128 60 126 Q104 128 104 158 Z" fill="#d62839"/>
+      <rect x="16" y="146" width="88" height="8" fill="#2b1a12"/>
+      <rect x="52" y="145" width="16" height="10" rx="2" fill="#ffd34d"/>
+      <ellipse cx="30" cy="92" rx="6" ry="9" fill="#f6c9a0"/>
+      <ellipse cx="90" cy="92" rx="6" ry="9" fill="#f6c9a0"/>
+      <ellipse cx="60" cy="92" rx="28" ry="25" fill="#f6c9a0"/>
+      <circle cx="43" cy="100" r="5" fill="#f08a8a" opacity=".55"/>
+      <circle cx="77" cy="100" r="5" fill="#f08a8a" opacity=".55"/>
+      <path d="M31 98 Q30 138 60 146 Q90 138 89 98 Q76 112 60 110 Q44 112 31 98 Z" fill="#fff"/>
+      <circle cx="60" cy="96" r="7" fill="#ee7f6d"/>
+      <g class="oyne">
+        <circle cx="49" cy="86" r="3.4" fill="#2b1a12"/>
+        <circle cx="71" cy="86" r="3.4" fill="#2b1a12"/>
+        <circle cx="50" cy="85" r="1.1" fill="#fff"/>
+        <circle cx="72" cy="85" r="1.1" fill="#fff"/>
+      </g>
+
+      <g class="humor humor-glad" fill="none" stroke-linecap="round">
+        <path d="M43 78 Q49 74 55 78 M65 78 Q71 74 77 78" stroke="#8a8a8a" stroke-width="3"/>
+        <path d="M50 114 Q60 124 70 114" stroke="#7a1c1c" stroke-width="3"/>
+      </g>
+      <g class="humor humor-lur" fill="none" stroke-linecap="round">
+        <path d="M42 76 L55 81 M78 76 L65 81" stroke="#8a8a8a" stroke-width="3"/>
+        <path d="M49 116 Q60 119 72 109" stroke="#7a1c1c" stroke-width="3"/>
+      </g>
+      <g class="humor humor-overrasket" fill="none" stroke-linecap="round">
+        <path d="M43 76 Q49 70 55 76 M65 76 Q71 70 77 76" stroke="#8a8a8a" stroke-width="3"/>
+        <ellipse cx="60" cy="117" rx="5" ry="7" fill="#7a1c1c"/>
+      </g>
+      <g class="humor humor-trist" fill="none" stroke-linecap="round">
+        <path d="M43 81 L55 76 M77 81 L65 76" stroke="#8a8a8a" stroke-width="3"/>
+        <path d="M51 120 Q60 111 69 120" stroke="#7a1c1c" stroke-width="3"/>
+      </g>
+      <g class="humor humor-jubel" stroke-linecap="round">
+        <path d="M43 78 Q49 73 55 78 M65 78 Q71 73 77 78" fill="none" stroke="#8a8a8a" stroke-width="3"/>
+        <path d="M47 112 Q60 132 73 112 Z" fill="#8f1d2c"/>
+        <path d="M54 121 Q60 126 66 121 Q60 118 54 121 Z" fill="#ee7f6d"/>
+      </g>
+
+      <path d="M24 66 Q30 12 74 8 Q96 6 110 34 Q88 26 96 66 Z" fill="#d62839"/>
+      <rect x="20" y="58" width="80" height="13" rx="6.5" fill="#fff"/>
+      <circle cx="110" cy="36" r="9" fill="#fff"/>
+    </svg>
+  </template>
+
+  <noscript>
+    <p style="position:relative;z-index:5;padding:1rem;text-align:center">
+      Rampenissen trenger JavaScript for å lage kaos. Slå det på og last siden på nytt!
+    </p>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
