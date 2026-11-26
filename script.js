@@ -201,8 +201,13 @@
      Rampenissen (SVG + snakkeboble)
      ------------------------------------------------------------------------ */
 
-  function lagNisse(nisseBoks, bobleBoks) {
+  /* «utsnitt» (valgfritt) viser bare en del av nissen, f.eks. hode og skuldre i vinduet */
+  function lagNisse(nisseBoks, bobleBoks, utsnitt) {
     const svg = $("#nisse-mal").content.firstElementChild.cloneNode(true);
+    if (utsnitt) {
+      svg.setAttribute("viewBox", utsnitt);
+      svg.classList.add("utsnitt");
+    }
     nisseBoks.append(svg);
     const tekstEl = $(".boble-tekst", bobleBoks);
     return {
@@ -1006,7 +1011,7 @@
     lagSnoe();
 
     nisseHoved = lagNisse($("#nisse-hoved"), $("#boble-hoved"));
-    nisseModal = lagNisse($("#nisse-modal"), $("#boble-modal"));
+    nisseModal = lagNisse($("#nisse-modal"), $("#boble-modal"), "22 -14 82 148");
 
     const lagret = Lager.les(NOKKEL_MODUS, "desember");
     modus = D.luker[lagret] ? lagret : "desember";
