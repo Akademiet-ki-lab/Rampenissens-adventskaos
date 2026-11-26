@@ -78,134 +78,174 @@ window.RAMPENISSE_DATA = {
   ],
 
   /* ------------------------------------------------------------------------
+     TILBEHØR – låses opp på nissen etter hvert som luker løses
+     krever = antall fullførte luker som trengs
+     id må være en av: solbriller, hodetelefoner, skjerf, gullkjede
+     ------------------------------------------------------------------------ */
+  tilbehor: {
+    desember: [
+      { id: "solbriller", navn: "Solbriller", emoji: "🕶️", krever: 6,
+        melding: "Solbriller. Nå ser jeg ut som han som vet hva som skjer. Jeg vet ikke hva som skjer." },
+      { id: "hodetelefoner", navn: "Hodetelefoner", emoji: "🎧", krever: 12,
+        melding: "Hodetelefoner. Endelig kan jeg ignorere deg på en profesjonell måte." },
+      { id: "skjerf", navn: "Skjerf", emoji: "🧣", krever: 18,
+        melding: "Skjerf. Det er kaldt her. Det har vært kaldt her hele tiden." },
+      { id: "gullkjede", navn: "Gullkjede", emoji: "⛓️", krever: 24,
+        melding: "Gullkjede. Jeg er offisielt ferdig. Ingen kan stoppe meg nå." }
+    ],
+    test: [
+      { id: "solbriller", navn: "Solbriller", emoji: "🕶️", krever: 3,
+        melding: "Solbriller. Nå ser jeg ut som han som vet hva som skjer." },
+      { id: "hodetelefoner", navn: "Hodetelefoner", emoji: "🎧", krever: 6,
+        melding: "Hodetelefoner. Endelig kan jeg ignorere deg på en profesjonell måte." },
+      { id: "skjerf", navn: "Skjerf", emoji: "🧣", krever: 8,
+        melding: "Skjerf. Det er kaldt her. Det har vært kaldt her hele tiden." },
+      { id: "gullkjede", navn: "Gullkjede", emoji: "⛓️", krever: 10,
+        melding: "Gullkjede. Jeg er offisielt ferdig." }
+    ]
+  },
+
+  /* ------------------------------------------------------------------------
      REPLIKKER – det rampenissen sier i snakkeboblen
+     Uttrykket i ansiktet (skeptisk, øyerulling, blunk, smerte, sjokk, tunge,
+     sover …) velges av spillet ut fra hva spilleren gjør.
      ------------------------------------------------------------------------ */
   replikker: {
     velkommen: [
-      "Hihi! Velkommen til kalenderen min! Jeg har gjemt litt kaos i hver luke.",
-      "Ah, endelig besøk! Pass deg for lukene – jeg har rotet litt med dem.",
-      "Ho ho … eh, hihihi! Jeg er Rampenissen. Ikke tell pepperkakene mine!"
+      "Å, besøk. Jeg hadde nesten begynt å snakke med juletreet.",
+      "Hei. Jeg er Rampenissen. Ja, jeg satt her før du kom.",
+      "Velkommen. Lukene er litt rotete. Jeg skylder på reinsdyrene."
     ],
     velkommenFoerDesember: [
-      "Det er ikke desember ennå! Jeg har låst alle lukene og gjemt nøkkelen i grøten.",
-      "Hysj, du er tidlig ute! Prøv Test-verkstedet mens du venter på desember.",
-      "Alle lukene er låst, hihi. Men du får gjerne prøve å banke på!"
+      "Det er ikke desember. Jeg har låst alt. Nøkkelen er … et sted. Kanskje.",
+      "Du er tidlig ute. Jeg også, men jeg bor her.",
+      "Alle lukene er låste. Prøv Test-verkstedet mens du venter. Eller stirr på meg. Valget er ditt."
     ],
     velkommenTest: [
-      "Velkommen til verkstedet mitt! Her er alle lukene åpne – test så mye du vil.",
-      "Test-verkstedet! Her kan du prøve spillene mine uten å vente på desember.",
-      "Her inne er det alltid åpent. Ikke rør de blanke knappene … eller jo, gjør det!"
+      "Test-verkstedet. Her får du prøve alt uten å vente. Vær så god.",
+      "Alt er åpent her. Jeg har ingen planer om å stoppe deg.",
+      "Verkstedet. Ingen forventninger, ingen datoer, bare kaos."
     ],
     tomgang: [
-      "Psst … har du sett pepperkakene mine? Jeg bare spør.",
-      "Jeg har byttet om på tallene i noen av lukene. Kanskje.",
-      "Det er kaldt ute. Heldigvis har jeg ullsokker. Og to til i lommen.",
-      "Hvis du hører bjeller, er det bare meg som øver på å se uskyldig ut.",
-      "Jeg lover at jeg ikke har knytt skolissene dine sammen. Sjekk likevel."
+      "Jeg ser deg ikke stirre. Jeg bare vet det.",
+      "Jeg har tenkt på noe. Nei, det var ingenting.",
+      "Treet har aldri sagt noe. Jeg respekterer det.",
+      "Hvis du leter etter pepperkakene, har jeg ikke sett dem. Ikke spør igjen.",
+      "Fin dag for å gjøre ingenting. Jeg har gjort det i tre uker nå."
     ],
     utenforDesember: [
-      "Luke {dag}? Den er låst! Kom tilbake i desember, så skal jeg kanskje åpne den.",
-      "Nei nei nei! Det er {dato}, ikke desember. Nissen sier nei!",
-      "Hihi, du prøvde! Luke {dag} er låst, og nøkkelen er spist av en reinsdyr.",
-      "Jeg har limt igjen luke {dag} med pepperkakedeig. Du må vente til desember!",
-      "Ikke kikk! Luke {dag} er full av overraskelser, og de er ikke ferdige ennå."
+      "Luke {dag}? Låst. Det er {dato}, ikke desember. Ikke min feil.",
+      "Nei. Luke {dag} er låst. Jeg prøver å ikke ta det personlig.",
+      "Du kan trykke så mange ganger du vil. Luke {dag} åpner ikke. Jeg har testet.",
+      "Luke {dag} er forseglet. Jeg limte den. Med pepperkakedeig. Ikke spør.",
+      "Kom tilbake i desember. Jeg bor fortsatt her."
     ],
     forTidlig: [
-      "Luke {dag} åpner først {dag}. desember! I dag er det bare den {idag}.",
-      "Tålmodighet, kjære venn! Du må vente til {dag}. desember.",
-      "Hihi, luke {dag} rister av iver, men den må vente til riktig dato!",
-      "Ingen juksing! Kom tilbake {dag}. desember, så er luke {dag} din."
+      "Luke {dag} åpner {dag}. desember. I dag er det den {idag}. Det er ikke avansert matte.",
+      "Nei. Luke {dag} er ikke din ennå. Kom tilbake {dag}. desember.",
+      "Tålmodighet. Jeg hører om det, men har aldri sett det. Vent til {dag}. desember.",
+      "Juks gjelder ikke. Luke {dag} åpner {dag}. desember."
     ],
     seier: [
-      "Hmpf! Det gikk … ikke så verst. Du får en ny julepynt på treet!",
-      "Imponerende! Nesten like lur som meg. Nesten.",
-      "Luken er åpnet! Jeg ga deg en pynt. Ikke si det til de andre nissene.",
-      "Bravo! Treet ser mye finere ut nå."
+      "Greit. Du løste den. Her er pynt. Ikke si at jeg aldri gir deg noe.",
+      "Wow. Fantastisk. Jeg er helt … ok. Her er pynten din.",
+      "Du klarte det. Jeg er mindre overrasket enn jeg skulle ønske.",
+      "Bra. Nå ser treet litt mindre trist ut."
     ],
     igjenFullfort: [
-      "Du har allerede løst denne, men jeg elsker en omkamp!",
-      "Samme luke igjen? Ja ja, jeg lar deg få æren – igjen.",
-      "Å spille på nytt er lov! Men du får ikke ekstra pynt, hihi."
+      "Du har allerede løst denne. Men jeg dømmer ikke. Mye.",
+      "Omkamp? Greit. Ingen ekstra pynt, men heder og ære.",
+      "Samme luke igjen. Rutiner er viktig."
     ],
     etterSeier: [
-      "Se på treet! Der kom det en ny pynt!",
-      "Treet ser finere ut for hver luke. Fortsett sånn!",
-      "En luke mindre å åpne – og ett kaos mer å gjøre!"
+      "Se. Pynt. Det er ikke mye, men det er jul.",
+      "Treet ser bedre ut. Jeg har ingen kommentar. Bortsett fra denne.",
+      "En luke mindre. Jeg gleder meg til det blir min tur til å gjøre noe."
     ],
     alleFullfort: [
-      "ALLE luker er åpnet! Stjernen lyser på toppen av treet. God jul fra Rampenissen!"
+      "Alle luker er åpnet. Stjernen lyser. Jeg er stolt. Ikke fortell noen at jeg sa det."
     ],
     nullstilt: [
-      "Puff! Alt er borte. Tavlen er visket ren, hihi.",
-      "Alt er nullstilt. Jeg skal late som om jeg aldri har sett deg før."
+      "Borte. Alt. Jeg lover å ikke si noe om det.",
+      "Alt er nullstilt. Vi later som om vi aldri møttes."
     ],
-    lydPaa: ["Lyden er på! Nå hører alle når jeg lurer deg."],
-    lydAv: ["Lyden er av. Jeg kan hviske kaos i stedet."],
-    byttetTilTest: ["Test-verkstedet! Her er alle lukene åpne uansett dato."],
-    byttetTilDesember: ["Tilbake til den ekte kalenderen! Nå gjelder datoen."],
+    lydPaa: ["Lyd på. Nå hører alle hvor dårlig jeg er til å være diskret."],
+    lydAv: ["Lyd av. Fred. Endelig."],
+    byttetTilTest: ["Test-verkstedet. Her er alle luker åpne, uansett dato."],
+    byttetTilDesember: ["Tilbake til den ekte kalenderen. Der datoer faktisk betyr noe."],
+    sover: ["zzz …", "zzz … (ikke vekk meg)"],
+    vaakner: [
+      "Hæ? Jeg sov ikke. Jeg hvilte øynene.",
+      "Å. Du er her. Jeg … tenkte bare på ting.",
+      "Jeg hørte deg hele tiden. Selvfølgelig."
+    ],
 
     gate: {
       intro: [
-        "Her er gåten min! Klarer du den?",
-        "Hihi, denne er vrien. Skriv svaret ditt under!"
+        "Her er en gåte. Den er vanskelig. Eller, vi får se hvor vanskelig du synes den er.",
+        "Gåte. Skriv svaret under. Jeg dømmer ikke. Jeg observerer."
       ],
-      tomt: ["Du må skrive noe da! Jeg kan ikke lese tanker. Bare tankene til reinsdyr."],
+      tomt: ["Du må skrive noe. Det er sånn dette fungerer.", "Tomt felt. Dristig valg."],
       feil: [
-        "Feil, feil, feil! Men jeg har et hint til deg.",
-        "Nei! Prøv igjen – tenk jul.",
-        "Hihi, nesten! (Det var det ikke.)"
+        "Nei. Men jeg setter pris på innsatsen.",
+        "Feil. Her er et hint, siden du virker som du trenger det.",
+        "Nesten. Eller ikke i det hele tatt. Vanskelig å si."
       ],
       riktig: [
-        "RIKTIG! Hvordan visste du det?!",
-        "Ja! Du er jammen smart.",
-        "Det stemmer! Åh, jeg som trodde jeg hadde lurt deg."
+        "Riktig. Jeg lot som om jeg ikke visste at du ville klare det.",
+        "Ja. Det stemmer. Flott.",
+        "Riktig. Jeg er ikke imponert. Kanskje litt."
       ],
-      visSvar: ["Ok, ok! Jeg viser svaret. Men du må skrive det selv!"]
+      visSvar: ["Greit. Her er svaret. Du må skrive det inn selv. Prinsipper."]
     },
 
     memory: {
       intro: [
-        "Finn alle parene! Jeg har byttet om på kortene mens du ikke så.",
-        "Memory! Vend to kort om gangen. Fuskere får kull i sokken."
+        "Memory. Du vet hvordan det funker. Jeg har bare byttet om litt på kortene.",
+        "Finn alle parene. Det er ikke en konkurranse. Det er det selvfølgelig."
       ],
-      par: ["Et par! Godt øye!", "Der satt den!", "Hihi, akkurat de to!"],
-      feil: ["Ikke likt!", "Nesten …", "Oi, det gikk skeis!"],
+      par: ["Et par. Greit.", "Der satt den.", "Du har øyne. Bra."],
+      feil: ["Nei.", "Nesten, men ikke helt.", "Det der var ikke likt. Men fin innsats."],
       riktig: [
-        "Alle parene er funnet på {trekk} trekk! Imponerende!",
-        "Du fant alle sammen! Jeg må visst gjemme dem bedre neste gang."
+        "Alle parene på {trekk} trekk. Jeg lot som om jeg ikke telte.",
+        "Ferdig. Alle par. Imponerende, på en måte."
       ]
     },
 
     fang: {
       intro: [
-        "Fang {mal} julekaker på {tid} sekunder! Pass deg for kullbitene!",
-        "Julekakeregn! Klikk på kakene – men IKKE på kullet!"
+        "Fang {mal} kaker på {tid} sekunder. Ikke ta kullet. Det er en vanlig feil.",
+        "Kakeregn. Klikk på kakene. Ikke kullet. Ikke vanskelig, i teorien."
       ],
-      kull: ["Aj! Kull! Du mister tid!", "Kull i sokken! -{straff} sekunder.", "Æsj, det var kull!"],
+      kull: [
+        "Au. Kull. Du mister {straff} sekunder.",
+        "Kull. Det er ikke en kake. Det står i navnet.",
+        "Du trykket på kullet. Jeg sier ikke noe. Jeg sier bare det."
+      ],
       tapt: [
-        "Tiden er ute! Du fikk {fanget} av {mal}. Prøv igjen!",
-        "Æsj, for langsom! Jeg spiste resten av kakene."
+        "Tiden er ute. {fanget} av {mal}. Jeg kunne sagt noe, men jeg lar det ligge.",
+        "Du fikk {fanget} av {mal}. Det er ikke ingenting. Det er bare ikke nok."
       ],
       riktig: [
-        "{mal} kaker! Du er en ekte kakefanger!",
-        "Fanget! Jeg ble helt andpusten av å se på."
+        "{mal} kaker. Ferdig. Jeg ble sliten av å se på.",
+        "Fanget. Alle. Du har et talent. Bruk det på noe nyttig."
       ]
     },
 
     kode: {
       intro: [
-        "Hengelåsen min har en tresifret kode. Les ledetrådene og gjett!",
-        "Kan du knekke koden? Jeg skal si om tallet er for høyt eller for lavt."
+        "Tresifret kode. Les ledetrådene. De er der av en grunn.",
+        "Hengelåsen min har en kode. Du får høyere eller lavere. Mer hjelp enn jeg fikk."
       ],
-      ugyldig: ["Koden har akkurat tre sifre! Ikke fler, ikke færre."],
-      forHoyt: ["For høyt!", "Nei, det er et mindre tall.", "Lavere, lavere!"],
-      forLavt: ["For lavt!", "Nei, det er et større tall.", "Høyere, høyere!"],
+      ugyldig: ["Koden har tre sifre. Tre. Ikke to, ikke fire."],
+      forHoyt: ["For høyt.", "Lavere. Mye lavere, kanskje.", "Nei. Prøv et mindre tall."],
+      forLavt: ["For lavt.", "Høyere. Du kan gjøre det.", "Nei. Et større tall."],
       tomForForsok: [
-        "Ingen forsøk igjen! Hengelåsen smekket igjen. Men du kan prøve på nytt."
+        "Ingen forsøk igjen. Låsen smekket igjen. Du kan prøve på nytt, hvis du tør."
       ],
       riktig: [
-        "KLIKK! Låsen spratt opp! Hvordan klarte du det?!",
-        "Koden var riktig! Jeg må bytte lås."
+        "Klikk. Åpen. Jeg må bytte lås.",
+        "Riktig kode. Jeg er litt imponert, og litt redd."
       ]
     }
   },
@@ -252,16 +292,16 @@ window.RAMPENISSE_DATA = {
         sporsmal: "Jeg faller, men blir aldri skadet. Hva er jeg?",
         svar: ["snø", "snøen"],
         hint: "Det er hvitt og kaldt, og du kan lage en mann av det.",
-        seier: "Snø! Selvfølgelig. Jeg har rikelig av den i lommene."
+        seier: "Snø. Ja. Du leste det på himmelen, antar jeg."
       },
       {
         dag: 2, type: "memory", tittel: "Minnekaos", rader: 3, kolonner: 4,
-        seier: "Fantastisk hukommelse! Kanskje du kan huske hvor jeg gjemte pepperkakene?"
+        seier: "Greit. Hukommelsen din fungerer. Det er mer enn jeg kan si om min."
       },
       {
         dag: 3, type: "fang", tittel: "Julekakeregn",
         mal: 10, tid: 15, fart: 120, intervall: 700, kullAndel: 0.2,
-        seier: "Mmm, kaker! Jeg tok en liten en mens du ikke så."
+        seier: "Du fanget kaker. Jeg fanget deg i å ha det litt gøy."
       },
       {
         dag: 4, type: "kode", tittel: "Nissens hengelås",
@@ -271,23 +311,23 @@ window.RAMPENISSE_DATA = {
           "Summen av de tre sifrene er 16.",
           "Det midterste sifferet er et oddetall."
         ],
-        seier: "Låsen åpnet seg! Jeg må visst skaffe en bedre en."
+        seier: "Låsen åpnet seg. Jeg skal klage til leverandøren."
       },
       {
         dag: 5, type: "gate", tittel: "Gåten om gulroten",
         sporsmal: "Jeg står ute hele vinteren, har gulrot til nese og smelter når våren kommer. Hvem er jeg?",
         svar: ["snømann", "snømannen", "snøgubbe"],
         hint: "Du lager meg av tre store snøballer.",
-        seier: "Snømannen! Han er faktisk en god venn av meg."
+        seier: "Snømann. Han er ingen venn av meg. Han stjal gulroten min."
       },
       {
         dag: 6, type: "memory", tittel: "Nissens minnespill", rader: 3, kolonner: 4,
-        seier: "Så bra! Du har et minne som en elefant. En juleelefant."
+        seier: "Imponerende. Nesten. La oss si at det var imponerende."
       },
       {
         dag: 7, type: "fang", tittel: "Fang kakene!",
         mal: 10, tid: 15, fart: 140, intervall: 650, kullAndel: 0.25,
-        seier: "Du er raskere enn en rein på sukker!"
+        seier: "Raskt. Ikke rart du har så mye fritid."
       },
       {
         dag: 8, type: "kode", tittel: "Kodeknekkeren",
@@ -297,23 +337,23 @@ window.RAMPENISSE_DATA = {
           "Det siste sifferet er det største av de tre.",
           "Summen av sifrene er 18."
         ],
-        seier: "Perfekt! Du ville vært en fin innbruddstyv. Altså, en snill en."
+        seier: "Du knakk koden på rekordtid. Jeg later som om jeg ikke er imponert."
       },
       {
         dag: 9, type: "gate", tittel: "Gåten i stua",
         sporsmal: "Hva har mange kuler, men ingen kan spille med dem, og står midt i stua i desember?",
         svar: ["juletre", "juletreet", "gran", "grantre", "grana"],
         hint: "Det er grønt og får en stjerne på toppen.",
-        seier: "Juletreet! Ikke rør de nederste kulene – de er mine."
+        seier: "Juletreet. Selvsagt. Ikke at jeg ikke visste det."
       },
       {
         dag: 10, type: "memory", tittel: "Stort minnespill", rader: 4, kolonner: 4,
-        seier: "Åtte par! Hjernen din er i toppform."
+        seier: "Åtte par. Jeg begynner å tro at du har jukset."
       },
       {
         dag: 11, type: "fang", tittel: "Kakestorm",
         mal: 10, tid: 15, fart: 160, intervall: 600, kullAndel: 0.28,
-        seier: "Wow, for en storm! Og du kom ut uten kull i håret."
+        seier: "Kakestorm overlevd. Respekt. Litt."
       },
       {
         dag: 12, type: "kode", tittel: "Gavekoden",
@@ -323,23 +363,23 @@ window.RAMPENISSE_DATA = {
           "Det midterste sifferet er det minste.",
           "Første og siste siffer er begge partall."
         ],
-        seier: "Gavene er dine! Altså, ikke alle. Bare ideen om dem."
+        seier: "Du er jo god i dette. Det er faktisk litt irriterende."
       },
       {
         dag: 13, type: "gate", tittel: "Gåten om reisen",
         sporsmal: "Jeg har åtte reinsdyr foran meg og en mann i rødt bak meg. Jeg har ingen hjul, men glir over snøen. Hva er jeg?",
         svar: ["slede", "sleden", "kjelke", "julenissens slede", "nissens slede"],
         hint: "Nissen bruker den når han skal dele ut gaver.",
-        seier: "Sleden! Jeg fikk lov å kjøre den en gang. Det gikk … ok."
+        seier: "Sleden. Jeg fikk forbud mot å kjøre den. Ikke spør hvorfor."
       },
       {
         dag: 14, type: "memory", tittel: "Minnekaos for viderekomne", rader: 4, kolonner: 4,
-        seier: "Du ser alt! Jeg kan ikke gjemme noe for deg."
+        seier: "Du ser alt. Skummelt, egentlig."
       },
       {
         dag: 15, type: "fang", tittel: "Kakefest",
         mal: 10, tid: 15, fart: 180, intervall: 560, kullAndel: 0.3,
-        seier: "Halvveis i desember og du fanger kaker som en proff!"
+        seier: "Halvveis. Jeg er så stolt at jeg nesten hadde brydd meg."
       },
       {
         dag: 16, type: "kode", tittel: "Hemmelig nissekode",
@@ -349,23 +389,23 @@ window.RAMPENISSE_DATA = {
           "Tallet kan deles på 10.",
           "Summen av sifrene er 15."
         ],
-        seier: "Nissekoden er knekt! Ikke fortell den til noen."
+        seier: "Nissekoden er knekt. Neste gang bruker jeg 123. Ingen vil gjette den."
       },
       {
         dag: 17, type: "gate", tittel: "Gåten på døra",
         sporsmal: "Jeg henger på døra, er rund og grønn, og har ofte en rød sløyfe. Hva er jeg?",
         svar: ["julekrans", "krans", "dørkrans", "adventskrans"],
         hint: "Den er rund, ligner en ring, og er laget av grønne kvister.",
-        seier: "En krans! Jeg har prøvd å bruke den som hatt. Det gikk dårlig."
+        seier: "En krans. Jeg prøvde å bruke den som frisbee en gang. Ikke gjør det."
       },
       {
         dag: 18, type: "memory", tittel: "Nissens minnetest", rader: 4, kolonner: 4,
-        seier: "Strålende! Nå trenger du ikke huskelapp lenger."
+        seier: "Greit nok. Du kan memory. Det er ikke en superkraft, men det er noe."
       },
       {
         dag: 19, type: "fang", tittel: "Kakeregn i fullt kaos",
         mal: 10, tid: 15, fart: 200, intervall: 520, kullAndel: 0.3,
-        seier: "Du er nesten like rask som meg. Nesten."
+        seier: "Du fanger kaker som om du fikk betalt for det. Gjør du ikke."
       },
       {
         dag: 20, type: "kode", tittel: "Lås nummer fem",
@@ -375,23 +415,23 @@ window.RAMPENISSE_DATA = {
           "Det midterste sifferet er størst.",
           "Summen av sifrene er 16."
         ],
-        seier: "Så flink! Jeg har bare én lås igjen."
+        seier: "Så flink. Det gjenstår noen få luker, og jeg har fortsatt ikke gitt opp."
       },
       {
         dag: 21, type: "gate", tittel: "Gåten om lyset",
         sporsmal: "Jeg lyser, men er ikke en lampe. Jeg smelter mens jeg lyser, og jeg står i adventsstaken. Hva er jeg?",
         svar: ["lys", "stearinlys", "adventslys", "lyset", "kubbelys"],
         hint: "Du tenner meg med fyrstikk.",
-        seier: "Et lys! Det lyser opp mørketiden. Og nissens lue."
+        seier: "Et lys. Det eneste som lyser opp tilværelsen min. Bortsett fra deg, tydeligvis."
       },
       {
         dag: 22, type: "memory", tittel: "Julemaraton-memory", rader: 4, kolonner: 4,
-        seier: "To dager igjen! Du har holdt ut helt hit."
+        seier: "To dager igjen. Du kan fortsatt snu."
       },
       {
         dag: 23, type: "fang", tittel: "Lillejulaften-kaos",
         mal: 10, tid: 15, fart: 230, intervall: 480, kullAndel: 0.33,
-        seier: "Lillejulaften er reddet! Nå gjenstår bare den store dagen."
+        seier: "Lillejulaften er reddet. Litt takket være deg. Mest takket være meg."
       },
       {
         dag: 24, type: "kode", tittel: "Julaftens store lås",
@@ -402,7 +442,7 @@ window.RAMPENISSE_DATA = {
           "Summen av sifrene er 14.",
           "Første siffer er mindre enn siste siffer."
         ],
-        seier: "GOD JUL! Du løste den siste luken. Rampenissen bukker dypt."
+        seier: "God jul. Du løste alle sammen. Jeg er ikke sur. Jeg er … glad på dine vegne. Nesten."
       }
     ],
 

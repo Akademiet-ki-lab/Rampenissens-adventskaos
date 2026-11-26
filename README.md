@@ -31,6 +31,35 @@ index.html?dato=2026-12-08
 
 Da er luke 1–8 åpne. En gul stripe øverst viser at testdato er aktiv, med en lenke tilbake til ekte dato.
 
+## Rampenissen
+
+Nissen er tegnet som SVG i stil med «elf on the shelf», og ansiktet reagerer på det du gjør:
+
+| Uttrykk | Når |
+| --- | --- |
+| glad, lur, trist, overrasket | vanlige kommentarer |
+| jubel (vinker og hopper) | en luke er løst |
+| blunk | riktig på første forsøk, eller et nytt tilbehør |
+| skeptisk (hevet bryn og sideblikk) | feil svar, ugyldig kode, ingen juks |
+| øyerulling | feil svar, kode for høy/lav |
+| smerte (grønn i fjeset) | du klikket på kull |
+| tunge ut | du tapte |
+| sjokk | et minispill åpnes, eller nissen våkner |
+| sover («zzz») | ingen aktivitet på ett minutt |
+
+Pupillene følger musepekeren eller fingeren. Uttrykkene er satt i `script.js`; teksten nissen sier står i `data.js`.
+
+### Tilbehør som låses opp
+
+Etter hvert som du løser luker, får nissen solbriller, hodetelefoner, skjerf og gullkjede. Under «Lukene» står det hvor mange luker som gjenstår til neste tilbehør. Du endrer terskler og meldinger i `data.js` under `tilbehor` (egen liste for hver kalender):
+
+```js
+{ id: "solbriller", navn: "Solbriller", emoji: "🕶️", krever: 6,
+  melding: "Solbriller. Nå ser jeg ut som han som vet hva som skjer." }
+```
+
+Gyldige `id`-er er `solbriller`, `hodetelefoner`, `skjerf` og `gullkjede`. Solbrillene tas av i uttrykk der øynene trengs.
+
 ## Rediger innholdet (`data.js`)
 
 Hver luke er et objekt i listen `luker.desember` eller `luker.test`.
@@ -90,3 +119,4 @@ For private repoer krever Pages en plan som støtter det (for eksempel GitHub En
 - Fungerer med tastatur: Tab, Enter og Esc (lukker vinduet).
 - Respekterer `prefers-reduced-motion` (snø og risting dempes).
 - Fangespillet bruker pekerhendelser, så det fungerer med mus og berøring.
+- Pupillene som følger pekeren slås av når `prefers-reduced-motion` er på.

@@ -226,6 +226,8 @@ body[data-modus="test"] .kalender-panel { border-style: dashed; border-color: rg
 }
 .kalender-topp h2 { margin: 0; font-size: 1.4rem; }
 .fremgang { margin: 0; font-weight: 700; color: var(--gull); }
+.tilbehor-info { margin: -.3rem 0 .8rem; font-size: .92rem; opacity: .85; }
+.tilbehor-info:empty { display: none; }
 
 /* ---------- Kalenderluker ---------- */
 
@@ -387,8 +389,8 @@ body[data-modus="test"] .kalender-panel { border-style: dashed; border-color: rg
 
 .vindu {
   position: absolute;
-  left: 6%; top: 11%;
-  width: 36%; height: 28%;
+  left: 6%; top: 7%;
+  width: 36%; height: 25%;
   border: 7px solid #f3e6c9;
   border-radius: 6px;
   background:
@@ -490,20 +492,94 @@ body[data-modus="test"] .kalender-panel { border-style: dashed; border-color: rg
 .nisse-boks {
   position: absolute;
   left: 5%; bottom: 10%;
-  width: 36%;
+  width: 34%;
   z-index: 2;
 }
 
-.nisse { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; animation: vugge 3.2s ease-in-out infinite; filter: drop-shadow(0 5px 3px rgba(0, 0, 0, .35)); }
-.nisse .humor { display: none; }
+.nisse { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 5px 3px rgba(0, 0, 0, .35)); }
+.nisse.utsnitt { overflow: hidden; }
+.nisse.utsnitt .arm-r { display: none; }
+
+/* Hodet nikker rolig; humøret vipper det til siden */
+.nisse .hode { transform-origin: 63px 110px; transition: transform .4s; animation: nikk 4.5s ease-in-out infinite; }
+.nisse .arm-r { transform-origin: 80px 124px; }
+.nisse[data-humor="lur"] .hode { transform: rotate(5deg); }
+.nisse[data-humor="trist"] .hode { transform: rotate(-4deg) translateY(2px); }
+.nisse[data-humor="overrasket"] .hode { transform: translateY(-2px); }
+.nisse[data-humor="skeptisk"] .hode { transform: rotate(-5deg); }
+.nisse[data-humor="rull"] .hode { transform: rotate(-3deg) translateY(1px); }
+.nisse[data-humor="blunk"] .hode { transform: rotate(4deg); }
+.nisse[data-humor="tunge"] .hode { transform: rotate(-6deg); }
+.nisse[data-humor="sjokk"] .hode { transform: translateY(-4px) scale(1.03); }
+.nisse[data-humor="sover"] .hode { transform: rotate(9deg) translateY(3px); animation: none; }
+.nisse[data-humor="smerte"] .hode { transform: rotate(3deg); animation: skjelv .12s linear infinite; }
+.nisse[data-humor="jubel"] .arm-r { animation: vink .3s ease-in-out 10 alternate; }
+.nisse[data-humor="jubel"] { animation: hopp .55s ease-in-out 4; }
+
+/* Alle uttrykk er skjult til data-humor velger ett */
+.nisse .humor,
+.nisse .lukk,
+.nisse .smerte-oyne,
+.nisse .zzz,
+.nisse .tb { display: none; }
+
 .nisse[data-humor="glad"] .humor-glad,
 .nisse[data-humor="lur"] .humor-lur,
 .nisse[data-humor="overrasket"] .humor-overrasket,
 .nisse[data-humor="trist"] .humor-trist,
-.nisse[data-humor="jubel"] .humor-jubel { display: inline; }
+.nisse[data-humor="jubel"] .humor-jubel,
+.nisse[data-humor="skeptisk"] .humor-skeptisk,
+.nisse[data-humor="rull"] .humor-rull,
+.nisse[data-humor="blunk"] .humor-blunk,
+.nisse[data-humor="smerte"] .humor-smerte,
+.nisse[data-humor="sover"] .humor-sover,
+.nisse[data-humor="sjokk"] .humor-sjokk,
+.nisse[data-humor="tunge"] .humor-tunge { display: inline; }
+
+/* Øyne: blunking, blikk som følger pekeren og humørstyrt blikk */
 .nisse .oyne { transform-box: fill-box; transform-origin: center; animation: blunk 5s infinite; }
-.nisse[data-humor="jubel"] { animation: hopp .55s ease-in-out 4; }
-.nisse[data-humor="trist"] { animation: none; transform: rotate(-2deg); }
+.nisse .iris {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate(var(--px, 0px), var(--py, 0px));
+  transition: transform .15s ease-out;
+}
+.nisse .oye-hvit { transform-box: fill-box; transform-origin: center; transition: transform .2s; }
+.nisse[data-humor="skeptisk"] .iris { transform: translate(2.2px, .3px); }
+.nisse[data-humor="rull"] .iris { animation: oyerull 2.2s ease-in-out infinite; }
+.nisse[data-humor="sjokk"] .iris { transform: scale(.78); }
+.nisse[data-humor="sjokk"] .oye-hvit { transform: scale(1.16); }
+
+.nisse[data-humor="sover"] .lukk-v,
+.nisse[data-humor="sover"] .lukk-h,
+.nisse[data-humor="blunk"] .lukk-h,
+.nisse[data-humor="tunge"] .lukk-v { display: inline; }
+.nisse[data-humor="smerte"] .smerte-oyne { display: inline; }
+.nisse[data-humor="sover"] .zzz { display: inline; }
+.nisse[data-humor="sover"] .oyne,
+.nisse[data-humor="smerte"] .oyne { animation: none; }
+
+.nisse .gronn-tone { opacity: 0; transition: opacity .25s; }
+.nisse[data-humor="smerte"] .gronn-tone { opacity: .32; }
+
+.nisse .zzz text { animation: zflyt 2.4s ease-in-out infinite; }
+.nisse .zzz text:nth-child(2) { animation-delay: .5s; }
+.nisse .zzz text:nth-child(3) { animation-delay: 1s; }
+
+/* Tilbehør som låses opp */
+.nisse[data-tilbehor~="solbriller"] .tb-solbriller,
+.nisse[data-tilbehor~="hodetelefoner"] .tb-hodetelefoner,
+.nisse[data-tilbehor~="skjerf"] .tb-skjerf,
+.nisse[data-tilbehor~="gullkjede"] .tb-gullkjede { display: inline; }
+
+.nisse .tb-solbriller { transition: opacity .2s; }
+.nisse[data-humor="skeptisk"] .tb-solbriller,
+.nisse[data-humor="rull"] .tb-solbriller,
+.nisse[data-humor="blunk"] .tb-solbriller,
+.nisse[data-humor="smerte"] .tb-solbriller,
+.nisse[data-humor="sover"] .tb-solbriller,
+.nisse[data-humor="sjokk"] .tb-solbriller,
+.nisse[data-humor="tunge"] .tb-solbriller { opacity: 0; }
 
 /* ---------- Modal ---------- */
 
@@ -549,7 +625,7 @@ body[data-modus="test"] .kalender-panel { border-style: dashed; border-color: rg
 .modal-innhold { overflow-y: auto; padding: 1rem; }
 
 .modal-nisse-rad { display: flex; align-items: flex-end; gap: .9rem; margin-bottom: 1rem; }
-.modal-nisse { flex: none; width: 92px; }
+.modal-nisse { flex: none; width: 100px; }
 
 .boble-modal { flex: 1; min-height: 4rem; }
 .boble-modal::after {
@@ -814,7 +890,16 @@ body[data-modus="test"] .kalender-panel { border-style: dashed; border-color: rg
 }
 @keyframes boblePop { from { transform: scale(.94); opacity: .5; } to { transform: scale(1); opacity: 1; } }
 @keyframes modalInn { from { transform: translateY(20px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes vugge { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes nikk { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+@keyframes skjelv { 0%, 100% { translate: 0 0; } 25% { translate: -.8px .4px; } 75% { translate: .8px -.4px; } }
+@keyframes oyerull {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2.1px, -2.2px); }
+  55% { transform: translate(2.1px, -2.2px); }
+  80% { transform: translate(.4px, .2px); }
+}
+@keyframes zflyt { 0%, 100% { opacity: .35; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes vink { from { transform: rotate(-10deg); } to { transform: rotate(24deg); } }
 @keyframes hopp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 @keyframes blunk { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 @keyframes stjernePuls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
@@ -846,7 +931,7 @@ body[data-modus="test"] .kalender-panel { border-style: dashed; border-color: rg
   .modus { flex-direction: column; border-radius: 22px; width: 100%; max-width: 360px; }
   .modus-knapp { padding: .7rem 1rem; }
   .kalender-panel { padding: .8rem; }
-  .modal-nisse { width: 64px; }
+  .modal-nisse { width: 78px; }
   .modal-innhold { padding: .8rem; }
   .gate-skjema, .kode-skjema { grid-template-columns: 1fr; }
   .fang-felt { height: 280px; }

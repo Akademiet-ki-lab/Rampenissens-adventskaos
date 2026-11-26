@@ -41,6 +41,7 @@
         <h2 id="kalender-tittel">Lukene</h2>
         <p class="fremgang" id="fremgang"></p>
       </div>
+      <p class="tilbehor-info" id="tilbehor-info"></p>
       <div class="kalender" id="kalender"></div>
     </section>
 
@@ -121,52 +122,196 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Rampenissen som SVG. Humør byttes med data-humor: glad, lur, overrasket, trist, jubel -->
+  <!-- Rampenissen som SVG (filtnisse i «elf on the shelf»-stil). Humør byttes med data-humor: glad, lur, overrasket, trist, jubel -->
   <template id="nisse-mal">
-    <svg class="nisse" viewBox="0 0 120 160" data-humor="glad" role="img" aria-label="Rampenissen">
-      <ellipse cx="60" cy="157" rx="46" ry="5" fill="rgba(0,0,0,.28)"/>
-      <path d="M16 158 Q16 128 60 126 Q104 128 104 158 Z" fill="#d62839"/>
-      <rect x="16" y="146" width="88" height="8" fill="#2b1a12"/>
-      <rect x="52" y="145" width="16" height="10" rx="2" fill="#ffd34d"/>
-      <ellipse cx="30" cy="92" rx="6" ry="9" fill="#f6c9a0"/>
-      <ellipse cx="90" cy="92" rx="6" ry="9" fill="#f6c9a0"/>
-      <ellipse cx="60" cy="92" rx="28" ry="25" fill="#f6c9a0"/>
-      <circle cx="43" cy="100" r="5" fill="#f08a8a" opacity=".55"/>
-      <circle cx="77" cy="100" r="5" fill="#f08a8a" opacity=".55"/>
-      <path d="M31 98 Q30 138 60 146 Q90 138 89 98 Q76 112 60 110 Q44 112 31 98 Z" fill="#fff"/>
-      <circle cx="60" cy="96" r="7" fill="#ee7f6d"/>
-      <g class="oyne">
-        <circle cx="49" cy="86" r="3.4" fill="#2b1a12"/>
-        <circle cx="71" cy="86" r="3.4" fill="#2b1a12"/>
-        <circle cx="50" cy="85" r="1.1" fill="#fff"/>
-        <circle cx="72" cy="85" r="1.1" fill="#fff"/>
+    <svg class="nisse" viewBox="0 -12 130 202" data-humor="glad" data-tilbehor="" role="img" aria-label="Rampenissen">
+      <ellipse cx="62" cy="186" rx="58" ry="4" fill="rgba(0,0,0,.28)"/>
+
+      <!-- venstre ben (strukket ut) -->
+      <path d="M58 168 L30 178 L14 183" fill="none" stroke="#cf1f2e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="183" r="6.5" fill="#b81a28"/>
+
+      <!-- kropp av rød filt -->
+      <path d="M44 116 Q39 146 44 172 Q63 178 82 172 Q87 146 82 116 Z" fill="#cf1f2e"/>
+      <path d="M70 118 Q76 146 74 174 L82 172 Q87 146 82 116 Z" fill="#8f1424" opacity=".35"/>
+      <path d="M48 120 Q45 146 48 168 L52 168 Q50 146 52 120 Z" fill="#ff6a78" opacity=".3"/>
+
+      <!-- høyre ben (kneet opp) -->
+      <path d="M68 168 L100 152 L90 184" fill="none" stroke="#cf1f2e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="90" cy="184" r="6.5" fill="#b81a28"/>
+
+      <!-- venstre arm hviler på låret -->
+      <path d="M47 124 L31 148 L47 163" fill="none" stroke="#cf1f2e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="49" cy="164" r="6" fill="#fff" stroke="#e3e3e3" stroke-width="1"/>
+
+      <!-- høyre arm (vinker når nissen jubler) -->
+      <g class="arm-r">
+        <path d="M80 124 L106 126 L118 108" fill="none" stroke="#cf1f2e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="118" cy="106" r="6" fill="#fff" stroke="#e3e3e3" stroke-width="1"/>
       </g>
 
-      <g class="humor humor-glad" fill="none" stroke-linecap="round">
-        <path d="M43 78 Q49 74 55 78 M65 78 Q71 74 77 78" stroke="#8a8a8a" stroke-width="3"/>
-        <path d="M50 114 Q60 124 70 114" stroke="#7a1c1c" stroke-width="3"/>
-      </g>
-      <g class="humor humor-lur" fill="none" stroke-linecap="round">
-        <path d="M42 76 L55 81 M78 76 L65 81" stroke="#8a8a8a" stroke-width="3"/>
-        <path d="M49 116 Q60 119 72 109" stroke="#7a1c1c" stroke-width="3"/>
-      </g>
-      <g class="humor humor-overrasket" fill="none" stroke-linecap="round">
-        <path d="M43 76 Q49 70 55 76 M65 76 Q71 70 77 76" stroke="#8a8a8a" stroke-width="3"/>
-        <ellipse cx="60" cy="117" rx="5" ry="7" fill="#7a1c1c"/>
-      </g>
-      <g class="humor humor-trist" fill="none" stroke-linecap="round">
-        <path d="M43 81 L55 76 M77 81 L65 76" stroke="#8a8a8a" stroke-width="3"/>
-        <path d="M51 120 Q60 111 69 120" stroke="#7a1c1c" stroke-width="3"/>
-      </g>
-      <g class="humor humor-jubel" stroke-linecap="round">
-        <path d="M43 78 Q49 73 55 78 M65 78 Q71 73 77 78" fill="none" stroke="#8a8a8a" stroke-width="3"/>
-        <path d="M47 112 Q60 132 73 112 Z" fill="#8f1d2c"/>
-        <path d="M54 121 Q60 126 66 121 Q60 118 54 121 Z" fill="#ee7f6d"/>
+      <!-- hvit filtkrage med to tagger -->
+      <path d="M40 108 Q63 115 86 108 L78 120 L70 128 L63 117 L56 128 L48 120 Z" fill="#fff" stroke="#dcdcdc" stroke-width="1" stroke-linejoin="round"/>
+
+      <!-- tilbehør: skjerf -->
+      <g class="tb tb-skjerf">
+        <path d="M38 116 Q63 128 88 116 L90 127 Q63 140 36 127 Z" fill="#2f9e66"/>
+        <path d="M45 122 L47 133 M55 125 L56 137 M65 126 L65 138 M75 125 L74 137 M84 121 L82 133" stroke="#fff" stroke-width="2.2" opacity=".9"/>
+        <path d="M74 130 L88 154 L77 158 L66 136 Z" fill="#2f9e66"/>
+        <path d="M80 144 L84 151 M74 138 L78 145" stroke="#fff" stroke-width="2.2" opacity=".9"/>
       </g>
 
-      <path d="M24 66 Q30 12 74 8 Q96 6 110 34 Q88 26 96 66 Z" fill="#d62839"/>
-      <rect x="20" y="58" width="80" height="13" rx="6.5" fill="#fff"/>
-      <circle cx="110" cy="36" r="9" fill="#fff"/>
+      <!-- tilbehør: gullkjede -->
+      <g class="tb tb-gullkjede">
+        <path d="M47 126 Q63 156 79 126" fill="none" stroke="#f4c430" stroke-width="2.4" stroke-dasharray="0.1 3.6" stroke-linecap="round"/>
+        <circle cx="63" cy="142" r="5.5" fill="#f4c430" stroke="#b8860b" stroke-width="1"/>
+        <path d="M60 140 Q63 137 66 140" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>
+      </g>
+
+      <!-- zzz når nissen sover -->
+      <g class="zzz" font-family="Georgia, serif" font-weight="700" fill="#cfe3ff">
+        <text x="26" y="44" font-size="11">z</text>
+        <text x="17" y="28" font-size="14">z</text>
+        <text x="6" y="8" font-size="18">Z</text>
+      </g>
+
+      <!-- hodet -->
+      <g class="hode">
+        <g transform="translate(63 110) scale(1.12) translate(-63 -110)">
+          <ellipse cx="37.5" cy="88" rx="5" ry="7.5" fill="#e5a67c"/>
+          <ellipse cx="88.5" cy="88" rx="5" ry="7.5" fill="#e5a67c"/>
+          <ellipse cx="63" cy="85" rx="25.5" ry="25.5" fill="#eab48c"/>
+          <ellipse cx="53" cy="70" rx="9" ry="3.5" fill="#fff" opacity=".28" transform="rotate(-20 53 70)"/>
+          <circle cx="47" cy="97" r="6.5" fill="#f0806e" opacity=".5"/>
+          <circle cx="79" cy="97" r="6.5" fill="#f0806e" opacity=".5"/>
+          <ellipse cx="63" cy="94" rx="3.6" ry="2.6" fill="#dc9a74"/>
+          <ellipse class="gronn-tone" cx="63" cy="85" rx="25.5" ry="25.5" fill="#7ac36a"/>
+
+          <!-- mørkebrunt hår med sveis -->
+          <path d="M37 80 Q34 62 50 56 Q63 52 78 56 Q93 62 89 80 Q86 70 80 68 Q70 64 60 68 Q52 66 46 70 Q40 72 37 80 Z" fill="#4b2519"/>
+          <path d="M50 61 Q60 57 73 60" fill="none" stroke="#8a5442" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+
+          <!-- store blå øyne med vipper -->
+          <g class="oyne">
+            <g class="oye">
+              <ellipse class="oye-hvit" cx="52" cy="84" rx="6.4" ry="7.2" fill="#fff" stroke="#3b2a22" stroke-width=".6"/>
+              <g class="iris">
+                <circle cx="52" cy="85" r="4.7" fill="#2a82d6"/>
+                <circle cx="52" cy="85" r="2.3" fill="#0e2038"/>
+                <circle cx="50.6" cy="83.4" r="1.3" fill="#fff"/>
+              </g>
+            </g>
+            <g class="oye">
+              <ellipse class="oye-hvit" cx="74" cy="84" rx="6.4" ry="7.2" fill="#fff" stroke="#3b2a22" stroke-width=".6"/>
+              <g class="iris">
+                <circle cx="74" cy="85" r="4.7" fill="#2a82d6"/>
+                <circle cx="74" cy="85" r="2.3" fill="#0e2038"/>
+                <circle cx="72.6" cy="83.4" r="1.3" fill="#fff"/>
+              </g>
+            </g>
+            <path d="M45.6 82 Q52 76 58.4 82 M67.6 82 Q74 76 80.4 82" fill="none" stroke="#2b1a12" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M45.8 81.5 L43 79.5 M46 83 L43.2 82.6 M80.2 81.5 L83 79.5 M80 83 L82.8 82.6" fill="none" stroke="#2b1a12" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- lukkede øyne (sover, blunker, rekker tunge) -->
+          <g class="lukk lukk-v">
+            <ellipse cx="52" cy="84" rx="9" ry="9.6" fill="#eab48c"/>
+            <path d="M45.2 84 Q52 90.5 58.8 84" fill="none" stroke="#2b1a12" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M47 87.5 L45.6 90 M52 89.5 L52 92.2 M57 87.5 L58.4 90" fill="none" stroke="#2b1a12" stroke-width="1.1" stroke-linecap="round"/>
+          </g>
+          <g class="lukk lukk-h">
+            <ellipse cx="74" cy="84" rx="9" ry="9.6" fill="#eab48c"/>
+            <path d="M67.2 84 Q74 90.5 80.8 84" fill="none" stroke="#2b1a12" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M69 87.5 L67.6 90 M74 89.5 L74 92.2 M79 87.5 L80.4 90" fill="none" stroke="#2b1a12" stroke-width="1.1" stroke-linecap="round"/>
+          </g>
+          <!-- sammenknepne øyne (smerte) -->
+          <g class="smerte-oyne" fill="none" stroke="#2b1a12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="52" cy="84" rx="9" ry="9.6" fill="#eab48c" stroke="none"/>
+            <ellipse cx="74" cy="84" rx="9" ry="9.6" fill="#eab48c" stroke="none"/>
+            <path d="M46 79 L57 84 L46 89"/>
+            <path d="M80 79 L69 84 L80 89"/>
+          </g>
+
+          <!-- tilbehør: solbriller (flippes bort ved uttrykk der øynene trengs) -->
+          <g class="tb tb-solbriller">
+            <path d="M40 79.5 L88 79.5 M42 80 L36.5 83 M86 80 L91.5 83" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="42" y="77" width="21" height="14" rx="6.5" fill="#111"/>
+            <rect x="64" y="77" width="21" height="14" rx="6.5" fill="#111"/>
+            <path d="M46 80 L52 80 M68 80 L74 80" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+          </g>
+
+          <!-- humør: øyenbryn og munn -->
+          <g class="humor humor-glad" fill="none" stroke-linecap="round">
+            <path d="M46 74 Q52 71 58 74 M68 74 Q74 71 80 74" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M56 103 Q63 109 70 103" stroke="#b4513b" stroke-width="2"/>
+          </g>
+          <g class="humor humor-lur" fill="none" stroke-linecap="round">
+            <path d="M46 75 Q52 72 58 74.5 M68 74 Q74 70 80 71.5" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M56 105 Q64 108 71 101 M71 101 L73 100" stroke="#b4513b" stroke-width="2"/>
+          </g>
+          <g class="humor humor-overrasket" fill="none" stroke-linecap="round">
+            <path d="M46 71 Q52 66 58 71 M68 71 Q74 66 80 71" stroke="#5a3326" stroke-width="1.8"/>
+            <ellipse cx="63" cy="106" rx="3.4" ry="4.6" fill="#7a2420"/>
+          </g>
+          <g class="humor humor-trist" fill="none" stroke-linecap="round">
+            <path d="M46 76 L58 72 M80 76 L68 72" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M57 108 Q63 102 69 108" stroke="#b4513b" stroke-width="2"/>
+          </g>
+          <g class="humor humor-jubel" stroke-linecap="round">
+            <path d="M46 72 Q52 68 58 72 M68 72 Q74 68 80 72" fill="none" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M54 101 Q63 115 72 101 Z" fill="#7a2420"/>
+            <path d="M58 108 Q63 112 68 108 Q63 105 58 108 Z" fill="#e76f6f"/>
+          </g>
+          <g class="humor humor-skeptisk" fill="none" stroke-linecap="round">
+            <path d="M46 76 L58 76 M68 69.5 Q74 64.5 80 68.5" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M56 106 Q62 105 70 104" stroke="#b4513b" stroke-width="2"/>
+          </g>
+          <g class="humor humor-rull" fill="none" stroke-linecap="round">
+            <path d="M46 72 Q52 69 58 72 M68 72 Q74 69 80 72" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M57 106 Q63 104 69 107" stroke="#b4513b" stroke-width="2"/>
+          </g>
+          <g class="humor humor-blunk" fill="none" stroke-linecap="round">
+            <path d="M46 73 Q52 69 58 73 M68 77 Q74 76 80 78" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M55 103 Q63 110 72 100 M72 100 L74 98.5" stroke="#b4513b" stroke-width="2"/>
+          </g>
+          <g class="humor humor-smerte" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M46 72 L58 77 M80 72 L68 77" fill="none" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M53 104 L73 104 L71 111 L55 111 Z" fill="#fff" stroke="#b4513b" stroke-width="1.6"/>
+            <path d="M58 104 L58 111 M63 104 L63 111 M68 104 L68 111" fill="none" stroke="#b4513b" stroke-width="1"/>
+          </g>
+          <g class="humor humor-sover" fill="none" stroke-linecap="round">
+            <path d="M46 75 Q52 74 58 76 M68 76 Q74 74 80 75" stroke="#5a3326" stroke-width="1.8"/>
+            <ellipse cx="63" cy="106" rx="2.6" ry="3.2" fill="#7a2420" stroke="none"/>
+          </g>
+          <g class="humor humor-sjokk" fill="none" stroke-linecap="round">
+            <path d="M45 68 Q52 62 59 68 M67 68 Q74 62 81 68" stroke="#5a3326" stroke-width="1.8"/>
+            <ellipse cx="63" cy="107" rx="5.2" ry="7" fill="#7a2420" stroke="none"/>
+            <ellipse cx="63" cy="111" rx="3" ry="2" fill="#e76f6f" stroke="none"/>
+          </g>
+          <g class="humor humor-tunge" fill="none" stroke-linecap="round">
+            <path d="M46 73 Q52 70 58 73 M68 76 Q74 75 80 77" stroke="#5a3326" stroke-width="1.8"/>
+            <path d="M55 102 Q63 108 71 102" stroke="#b4513b" stroke-width="2"/>
+            <path d="M60 105 Q60 117 64 117 Q68 117 67 105 Z" fill="#e76f6f" stroke="#c25454" stroke-width=".8"/>
+            <path d="M63.5 107 L63.5 113" stroke="#c25454" stroke-width=".8"/>
+          </g>
+
+          <!-- tilbehør: hodetelefoner -->
+          <g class="tb tb-hodetelefoner">
+            <path d="M33 86 Q28 62 38 50 M93 86 Q98 62 88 50" fill="none" stroke="#1f1f1f" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="27" y="79" width="10" height="19" rx="5" fill="#1f1f1f"/>
+            <rect x="89" y="79" width="10" height="19" rx="5" fill="#1f1f1f"/>
+            <rect x="29" y="83" width="3" height="11" rx="1.5" fill="#ff4b5c"/>
+            <rect x="94" y="83" width="3" height="11" rx="1.5" fill="#ff4b5c"/>
+          </g>
+
+          <!-- original lue med hvit kant og dusk -->
+          <path d="M36 52 Q40 6 72 2 Q98 0 112 28 Q90 22 92 52 Z" fill="#d62839"/>
+          <path d="M112 28 Q90 22 92 52 L84 52 Q86 32 104 24 Z" fill="#9c1626" opacity=".35"/>
+          <path d="M42 46 Q44 16 68 8" fill="none" stroke="#ff7a88" stroke-width="2.2" stroke-linecap="round" opacity=".4"/>
+          <rect x="33" y="45" width="62" height="16" rx="8" fill="#fff" stroke="#e3e3e3" stroke-width="1"/>
+          <circle cx="112" cy="30" r="8.5" fill="#fff" stroke="#e3e3e3" stroke-width="1"/>
+        </g>
+      </g>
     </svg>
   </template>
 

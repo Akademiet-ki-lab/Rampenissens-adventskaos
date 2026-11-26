@@ -179,6 +179,8 @@
   let timere = [];
   let spillId = 0;
   let sisteDagSett = "";
+  let sover = false;
+  let sisteAktivitet = Date.now();
 
   const luker = () => D.luker[modus];
 
@@ -201,18 +203,58 @@
      Rampenissen (SVG + snakkeboble)
      ------------------------------------------------------------------------ */
 
-  function lagNisse(nisseBoks, bobleBoks) {
+  /* «utsnitt» (valgfritt) viser bare en del av nissen, f.eks. hode og skuldre i vinduet */
+  function lagNisse(nisseBoks, bobleBoks, utsnitt) {
     const svg = $("#nisse-mal").content.firstElementChild.cloneNode(true);
+    if (utsnitt) {
+      svg.setAttribute("viewBox", utsnitt);
+      svg.classList.add("utsnitt");
+    }
     nisseBoks.append(svg);
     const tekstEl = $(".boble-tekst", bobleBoks);
-    return {
+    let tilbakeTimer = 0;
+
+    const nisse = {
+      standardTilbake: 0,
       humor: function (h) { svg.dataset.humor = h || "glad"; },
-      si: function (tekst, humor) {
+      naa: function () { return svg.dataset.humor; },
+
+      /* Sier noe. Er «tilbakeMs» satt, går ansiktet tilbake til glad etterpå. */
+      si: function (tekst, humor, tilbakeMs) {
         tekstEl.textContent = tekst;
-        svg.dataset.humor = humor || "glad";
         startAnimasjon(bobleBoks, "pop");
+        // Hovednissen går tilbake til rolig ansikt etter en stund (unntatt når han sover)
+        const ms = tilbakeMs || (humor !== "sover" ? nisse.standardTilbake : 0);
+        if (ms) nisse.humorKort(humor, ms);
+        else { clearTimeout(tilbakeTimer); nisse.humor(humor); }
+      },
+
+      /* Midlertidig ansiktsuttrykk uten tekst */
+      humorKort: function (humor, ms) {
+        clearTimeout(tilbakeTimer);
+        nisse.humor(humor);
+        tilbakeTimer = setTimeout(function () {
+          if (svg.dataset.humor === humor) nisse.humor("glad");
+        }, ms);
+      },
+
+      tilbehor: function (liste) { svg.dataset.tilbehor = liste.join(" "); },
+
+      /* Pupillene følger pekeren (koordinater i nettleservinduet) */
+      blikk: function (x, y) {
+        const r = svg.getBoundingClientRect();
+        if (!r.width) return;
+        const vb = svg.viewBox.baseVal;
+        const hx = r.left + ((63 - vb.x) / vb.width) * r.width;
+        const hy = r.top + ((85 - vb.y) / vb.height) * r.height;
+        const dx = x - hx, dy = y - hy;
+        const avstand = Math.hypot(dx, dy) || 1;
+        const styrke = Math.min(1, avstand / 220);
+        svg.style.setProperty("--px", ((dx / avstand) * 2.2 * styrke).toFixed(2) + "px");
+        svg.style.setProperty("--py", ((dy / avstand) * 1.6 * styrke).toFixed(2) + "px");
       }
     };
+    return nisse;
   }
 
   let nisseHoved, nisseModal;
@@ -355,6 +397,29 @@
     $("#tre").setAttribute("aria-label", "Juletre med " + fullfort.size + " pynt" + (alle ? " og lysende stjerne" : ""));
   }
 
+  /* ---------- Tilbehør som låses opp ---------- */
+
+  const tilbehorListe = () => (D.tilbehor && D.tilbehor[modus]) || [];
+  const opplaast = (antall) => tilbehorListe().filter(function (t) { return antall >= t.krever; });
+
+  function oppdaterTilbehor() {
+    const ider = opplaast(fullfort.size).map(function (t) { return t.id; });
+    nisseHoved.tilbehor(ider);
+    nisseModal.tilbehor(ider);
+
+    const info = $("#tilbehor-info");
+    const neste = tilbehorListe().find(function (t) { return fullfort.size < t.krever; });
+    if (neste) {
+      const igjen = neste.krever - fullfort.size;
+      info.textContent = neste.emoji + " Neste tilbehør til nissen: " + neste.navn +
+        " – løs " + igjen + (igjen === 1 ? " luke til" : " luker til");
+    } else if (tilbehorListe().length) {
+      info.textContent = "✨ Nissen har alle tilbehørene!";
+    } else {
+      info.textContent = "";
+    }
+  }
+
   function tegnAlt(nyDag) {
     document.body.dataset.modus = modus;
     $("#modus-desember").setAttribute("aria-pressed", String(modus === "desember"));
@@ -362,6 +427,7 @@
     tegnKalender(nyDag);
     tegnTre(nyDag);
     oppdaterStatus();
+    oppdaterTilbehor();
   }
 
   function settModus(nyttModus, kommenter) {
@@ -386,7 +452,7 @@
       const d = hentDato().dato;
       const vars = { dag: dag, idag: d.getDate(), dato: formaterDato(d) };
       const tekst = d.getMonth() === 11 ? velg(R.forTidlig, vars) : velg(R.utenforDesember, vars);
-      nisseHoved.si(tekst, "lur");
+      nisseHoved.si(tekst, d.getMonth() === 11 ? "skeptisk" : tilfeldig(["lur", "skeptisk", "rull"]));
       toast(tekst);
       return;
     }
@@ -445,9 +511,10 @@
     const vars = varsFor(luke);
     const ctx = {
       R: tekster,
-      si: function (kilde, humor, ekstra) {
-        nisseModal.si(velg(kilde, Object.assign({}, vars, ekstra)), humor);
+      si: function (kilde, humor, ekstra, tilbakeMs) {
+        nisseModal.si(velg(kilde, Object.assign({}, vars, ekstra)), humor, tilbakeMs);
       },
+      humorKort: function (humor, ms) { nisseModal.humorKort(humor, ms); },
       lyd: Lyd.spill,
       etter: function (ms, fn) {
         timere.push(setTimeout(function () { if (min === spillId) fn(); }, ms));
@@ -455,19 +522,26 @@
       vunnet: function () { if (min === spillId) visSeier(luke); }
     };
 
-    nisseModal.si(velg(luke.intro || tekster.intro, vars), "glad");
+    nisseModal.si(velg(luke.intro || tekster.intro, vars), "sjokk", 1100);
     aktivtSpill = mal(boks, luke, ctx) || null;
   }
 
   function visSeier(luke) {
     stoppSpill();
     const ny = !fullfort.has(luke.dag);
+    const foer = opplaast(fullfort.size).map(function (t) { return t.id; });
     if (ny) {
       fullfort.add(luke.dag);
       lagreFremgang();
     }
     const alle = fullfort.size >= luker().length;
-    if (ny) ventende = { dag: luke.dag, alle: alle };
+    const nyttTilbehor = ny
+      ? opplaast(fullfort.size).filter(function (t) { return foer.indexOf(t.id) === -1; })
+      : [];
+    if (ny) {
+      ventende = { dag: luke.dag, alle: alle, tilbehor: nyttTilbehor };
+      nisseModal.tilbehor(opplaast(fullfort.size).map(function (t) { return t.id; }));
+    }
 
     Lyd.spill("seier");
     const vars = varsFor(luke);
@@ -477,7 +551,8 @@
     let tekst = luke.seier || velg(R.seier, vars);
     if (!ny) tekst = velg(R.igjenFullfort, vars);
     if (ny && alle) tekst += " " + velg(R.alleFullfort);
-    nisseModal.si(tekst, "jubel");
+    else if (nyttTilbehor.length) tekst += " " + nyttTilbehor[nyttTilbehor.length - 1].melding;
+    nisseModal.si(tekst, nyttTilbehor.length || alle ? "blunk" : "jubel");
 
     const boks = $("#spill-boks");
     boks.replaceChildren(
@@ -487,6 +562,9 @@
         ny
           ? el("p", { class: "seier-pynt" }, ["Ny julepynt på treet: ", el("span", { text: pynt.emoji }), " (" + pynt.navn + ")"])
           : el("p", { text: "Du har allerede fått pynten fra denne luken – men du kan spille så mange ganger du vil." }),
+        nyttTilbehor.length
+          ? el("p", { class: "seier-pynt", text: "🎁 Nissen låste opp: " + nyttTilbehor.map(function (t) { return t.emoji + " " + t.navn; }).join(", ") + "!" })
+          : "",
         alle && ny ? el("p", { class: "seier-pynt", text: "⭐ Stjernen på toppen av treet lyser nå!" }) : "",
         el("div", { class: "knapperad" }, [
           el("button", { type: "button", class: "knapp sekundaer", id: "spill-igjen", text: "Spill igjen" }),
@@ -513,7 +591,9 @@
     tegnAlt(v ? v.dag : null);
 
     if (v) {
-      nisseHoved.si(v.alle ? velg(R.alleFullfort) : velg(R.etterSeier), "jubel");
+      if (v.alle) nisseHoved.si(velg(R.alleFullfort), "jubel");
+      else if (v.tilbehor && v.tilbehor.length) nisseHoved.si(v.tilbehor[v.tilbehor.length - 1].melding, "blunk");
+      else nisseHoved.si(velg(R.etterSeier), tilfeldig(["glad", "blunk"]));
       if (window.matchMedia("(max-width: 860px)").matches) {
         $(".stue").scrollIntoView({ block: "start", behavior: reduserBevegelse() ? "auto" : "smooth" });
       }
@@ -563,7 +643,7 @@
       e.preventDefault();
       const verdi = normaliser(innfelt.value);
       if (!verdi) {
-        ctx.si(ctx.R.tomt, "lur");
+        ctx.si(ctx.R.tomt, "skeptisk");
         innfelt.focus();
         return;
       }
@@ -572,13 +652,13 @@
         svarKnapp.disabled = true;
         visKnapp.hidden = true;
         ctx.lyd("riktig");
-        ctx.si(ctx.R.riktig, "jubel");
+        ctx.si(ctx.R.riktig, feil === 0 ? "blunk" : "jubel");
         ctx.etter(900, ctx.vunnet);
         return;
       }
       feil++;
       ctx.lyd("feil");
-      ctx.si(ctx.R.feil, "lur");
+      ctx.si(ctx.R.feil, tilfeldig(["skeptisk", "rull"]));
       hint.textContent = "💡 Hint: " + (luke.hint || "Tenk på julen, så kommer du langt.");
       hint.hidden = false;
       if (feil >= 3) visKnapp.hidden = false;
@@ -590,7 +670,7 @@
       fasit.textContent = "Svaret er: «" + svarListe[0] + "». Skriv det inn for å åpne luken.";
       fasit.hidden = false;
       visKnapp.hidden = true;
-      ctx.si(ctx.R.visSvar, "lur");
+      ctx.si(ctx.R.visSvar, "rull");
       innfelt.focus();
     });
 
@@ -662,7 +742,7 @@
         parEl.textContent = "Par: " + funnet + " / " + valgte.length;
         if (funnet === valgte.length) {
           ctx.lyd("riktig");
-          ctx.si(ctx.R.riktig, "jubel", { trekk: trekk });
+          ctx.si(ctx.R.riktig, trekk <= valgte.length + 3 ? "blunk" : "jubel", { trekk: trekk });
           ctx.etter(900, ctx.vunnet);
         } else {
           ctx.etter(250, function () { ctx.lyd("par"); });
@@ -670,7 +750,7 @@
         }
       } else {
         laast = true;
-        if (Math.random() < 0.5) ctx.si(ctx.R.feil, "lur");
+        if (Math.random() < 0.5) ctx.si(ctx.R.feil, "skeptisk");
         ctx.etter(950, function () {
           skjul(a); skjul(b);
           aapne = [];
@@ -759,7 +839,8 @@
         ctx.lyd("kull");
         startAnimasjon(felt, "treff-kull");
         straffTekst(o);
-        if (Math.random() < 0.5) ctx.si(ctx.R.kull, "trist", vars);
+        if (Math.random() < 0.5) ctx.si(ctx.R.kull, "smerte", vars, 1000);
+        else ctx.humorKort("smerte", 1000);
       } else {
         fanget++;
         ctx.lyd("plukk");
@@ -818,7 +899,7 @@
         oppdaterUI();
         fjernAlle();
         ctx.lyd("feil");
-        ctx.si(ctx.R.tapt, "trist", Object.assign({ fanget: fanget }, vars));
+        ctx.si(ctx.R.tapt, "tunge", Object.assign({ fanget: fanget }, vars));
         visDekk("Tiden er ute! Du fikk " + fanget + " av " + mal + " kaker.", "Prøv igjen");
       }
     }
@@ -893,7 +974,7 @@
       const gjett = innfelt.value.trim();
       if (!/^\d{3}$/.test(gjett)) {
         ctx.lyd("feil");
-        ctx.si(ctx.R.ugyldig, "lur");
+        ctx.si(ctx.R.ugyldig, "skeptisk");
         if (!reduserBevegelse()) startAnimasjon(innfelt, "skudd");
         innfelt.focus();
         return;
@@ -928,10 +1009,10 @@
         innfelt.disabled = true;
         knapp.disabled = true;
         nyttForsok.hidden = false;
-        ctx.si(ctx.R.tomForForsok, "trist");
+        ctx.si(ctx.R.tomForForsok, "tunge");
         nyttForsok.focus();
       } else {
-        ctx.si(forHoyt ? ctx.R.forHoyt : ctx.R.forLavt, "lur");
+        ctx.si(forHoyt ? ctx.R.forHoyt : ctx.R.forLavt, tilfeldig(["skeptisk", "rull"]));
         innfelt.focus();
       }
     });
@@ -1006,7 +1087,8 @@
     lagSnoe();
 
     nisseHoved = lagNisse($("#nisse-hoved"), $("#boble-hoved"));
-    nisseModal = lagNisse($("#nisse-modal"), $("#boble-modal"));
+    nisseModal = lagNisse($("#nisse-modal"), $("#boble-modal"), "18 -28 110 162");
+    nisseHoved.standardTilbake = 5000;
 
     const lagret = Lager.les(NOKKEL_MODUS, "desember");
     modus = D.luker[lagret] ? lagret : "desember";
@@ -1075,10 +1157,42 @@
       nisseHoved.si(velg(R.nullstilt), "overrasket");
     });
 
-    // Små sprell fra nissen når det er stille
+    // Pupillene følger pekeren, og nissen våkner av all aktivitet
+    let peker = null;
+    let pekerRaf = 0;
+    function aktivitet(e) {
+      sisteAktivitet = Date.now();
+      if (sover) vaakneNissen();
+      if (!e || e.clientX === undefined || reduserBevegelse()) return;
+      peker = { x: e.clientX, y: e.clientY };
+      if (pekerRaf) return;
+      pekerRaf = requestAnimationFrame(function () {
+        pekerRaf = 0;
+        nisseHoved.blikk(peker.x, peker.y);
+        nisseModal.blikk(peker.x, peker.y);
+      });
+    }
+    document.addEventListener("pointermove", aktivitet, { passive: true });
+    document.addEventListener("pointerdown", aktivitet, { passive: true });
+    document.addEventListener("keydown", function () { aktivitet(null); });
+
+    function vaakneNissen() {
+      sover = false;
+      nisseHoved.si(velg(R.vaakner), "sjokk", 1400);
+    }
+
+    // Nissen sovner hvis ingen rører noe på ett minutt
     setInterval(function () {
-      if (document.hidden || modal.open || bekreft.open) return;
-      nisseHoved.si(velg(R.tomgang), tilfeldig(["glad", "lur"]));
+      if (sover || document.hidden || modal.open || bekreft.open) return;
+      if (Date.now() - sisteAktivitet < 60000) return;
+      sover = true;
+      nisseHoved.si(velg(R.sover), "sover");
+    }, 5000);
+
+    // Små kommentarer fra nissen når det er stille
+    setInterval(function () {
+      if (document.hidden || sover || modal.open || bekreft.open) return;
+      nisseHoved.si(velg(R.tomgang), tilfeldig(["glad", "lur", "skeptisk"]));
     }, 40000);
 
     // Oppdater kalenderen hvis siden står åpen over midnatt
