@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://akademiet-ki-lab.github.io/MonicaSpiller/">▶ Spill her: akademiet-ki-lab.github.io/MonicaSpiller</a></strong>
+  <strong><a href="https://akademiet-ki-lab.github.io/Rampenissens-adventskaos/">▶ Spill her: akademiet-ki-lab.github.io/Rampenissens-adventskaos</a></strong>
 </p>
 
 En nettleserbasert adventskalender med 24 luker og fire typer minispill: gåte, memory, fang gjenstandene og kodeknekker. Spillet er ren HTML, CSS og vanilla JavaScript, uten byggetrinn, og kan kjøres direkte som en statisk side på GitHub Pages.
