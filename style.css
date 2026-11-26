@@ -559,7 +559,7 @@ body[data-modus="test"] .kalender-panel { border-style: dashed; border-color: rg
 .modal-innhold { overflow-y: auto; padding: 1rem; }
 
 .modal-nisse-rad { display: flex; align-items: flex-end; gap: .9rem; margin-bottom: 1rem; }
-.modal-nisse { flex: none; width: 84px; }
+.modal-nisse { flex: none; width: 100px; }
 
 .boble-modal { flex: 1; min-height: 4rem; }
 .boble-modal::after {
@@ -857,7 +857,7 @@ body[data-modus="test"] .kalender-panel { border-style: dashed; border-color: rg
   .modus { flex-direction: column; border-radius: 22px; width: 100%; max-width: 360px; }
   .modus-knapp { padding: .7rem 1rem; }
   .kalender-panel { padding: .8rem; }
-  .modal-nisse { width: 66px; }
+  .modal-nisse { width: 78px; }
   .modal-innhold { padding: .8rem; }
   .gate-skjema, .kode-skjema { grid-template-columns: 1fr; }
   .fang-felt { height: 280px; }

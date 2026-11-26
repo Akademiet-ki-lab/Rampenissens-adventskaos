@@ -1011,7 +1011,7 @@
     lagSnoe();
 
     nisseHoved = lagNisse($("#nisse-hoved"), $("#boble-hoved"));
-    nisseModal = lagNisse($("#nisse-modal"), $("#boble-modal"), "22 -14 82 148");
+    nisseModal = lagNisse($("#nisse-modal"), $("#boble-modal"), "18 -14 110 148");
 
     const lagret = Lager.les(NOKKEL_MODUS, "desember");
     modus = D.luker[lagret] ? lagret : "desember";
