@@ -1,6 +1,29 @@
 # Rampenissens Adventskaos 🎅
 
+<p align="center">
+  <img src="assets/forsidebilde.jpg" alt="Rampenissens Adventskaos: kalender med 24 luker og en stue med juletre og rampenissen" width="100%">
+</p>
+
+<p align="center">
+  <strong><a href="https://akademiet-ki-lab.github.io/MonicaSpiller/">▶ Spill her: akademiet-ki-lab.github.io/MonicaSpiller</a></strong>
+</p>
+
 En nettleserbasert adventskalender med 24 luker og fire typer minispill: gåte, memory, fang gjenstandene og kodeknekker. Spillet er ren HTML, CSS og vanilla JavaScript, uten byggetrinn, og kan kjøres direkte som en statisk side på GitHub Pages.
+
+## Slik ser det ut
+
+<table>
+  <tr>
+    <td width="68%" valign="top">
+      <img src="assets/minispill.jpg" alt="Memory-spillet i et vindu, med rampenissen som kommenterer" width="100%"><br>
+      <sub><b>Minispill i vinduet.</b> Gåte, memory, fang gjenstandene og kodeknekker. Nissen kommenterer med tørr humor og skifter ansiktsuttrykk.</sub>
+    </td>
+    <td width="32%" valign="top">
+      <img src="assets/mobil.jpg" alt="Spillet på mobil med stue, juletre og kalender" width="100%"><br>
+      <sub><b>Mobil.</b> Responsivt oppsett, 4 luker per rad.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Filer
 
@@ -10,6 +33,7 @@ En nettleserbasert adventskalender med 24 luker og fire typer minispill: gåte, 
 | `style.css`  | Utseende: vinterhimmel, snø, stue, luker, minispill og mobiltilpasning |
 | `data.js`    | **Alt innhold du vil redigere**: luker, gåter, koder, replikker og pynt |
 | `script.js`  | Spillmotoren: dato, lagring, kalender, tre, lyd og minispill         |
+| `assets/`    | Bildene som brukes i denne README-en                                 |
 
 ## Slik fungerer det
 
