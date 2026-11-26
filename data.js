@@ -366,11 +366,11 @@ window.RAMPENISSE_DATA = {
         seier: "Du er jo god i dette. Det er faktisk litt irriterende."
       },
       {
-        dag: 13, type: "gate", tittel: "Gåten om reisen",
-        sporsmal: "Jeg har åtte reinsdyr foran meg og en mann i rødt bak meg. Jeg har ingen hjul, men glir over snøen. Hva er jeg?",
-        svar: ["slede", "sleden", "kjelke", "julenissens slede", "nissens slede"],
-        hint: "Nissen bruker den når han skal dele ut gaver.",
-        seier: "Sleden. Jeg fikk forbud mot å kjøre den. Ikke spør hvorfor."
+        dag: 13, type: "gate", tittel: "Gåten som snur seg",
+        sporsmal: "Hva kan du holde i høyre hånd, men aldri i venstre?",
+        svar: ["venstre hånd", "din venstre hånd", "venstrehånd", "venstre hand", "venstre"],
+        hint: "Det er en del av kroppen din. Prøv å holde den i seg selv.",
+        seier: "Venstre hånd. Jeg prøvde i en time å holde den i seg selv. Det gikk dårlig."
       },
       {
         dag: 14, type: "memory", tittel: "Minnekaos for viderekomne", rader: 4, kolonner: 4,
@@ -392,11 +392,11 @@ window.RAMPENISSE_DATA = {
         seier: "Nissekoden er knekt. Neste gang bruker jeg 123. Ingen vil gjette den."
       },
       {
-        dag: 17, type: "gate", tittel: "Gåten på døra",
-        sporsmal: "Jeg henger på døra, er rund og grønn, og har ofte en rød sløyfe. Hva er jeg?",
-        svar: ["julekrans", "krans", "dørkrans", "adventskrans"],
-        hint: "Den er rund, ligner en ring, og er laget av grønne kvister.",
-        seier: "En krans. Jeg prøvde å bruke den som frisbee en gang. Ikke gjør det."
+        dag: 17, type: "gate", tittel: "Gåten på pulten",
+        sporsmal: "Jeg har taster, men spiller ingen melodi. Jeg har en mellomromstast, men ingen rom å bo i. Du kan trykke på Enter, men du kommer aldri inn. Hva er jeg?",
+        svar: ["tastatur", "tastaturet", "keyboard", "pc-tastatur", "datatastatur"],
+        hint: "Du har ett foran deg akkurat nå, eller så bruker du en på skjermen.",
+        seier: "Tastatur. Jeg trykket Enter i timevis for å komme inn i stua di. Det virket ikke."
       },
       {
         dag: 18, type: "memory", tittel: "Nissens minnetest", rader: 4, kolonner: 4,
@@ -418,11 +418,11 @@ window.RAMPENISSE_DATA = {
         seier: "Så flink. Det gjenstår noen få luker, og jeg har fortsatt ikke gitt opp."
       },
       {
-        dag: 21, type: "gate", tittel: "Gåten om lyset",
-        sporsmal: "Jeg lyser, men er ikke en lampe. Jeg smelter mens jeg lyser, og jeg står i adventsstaken. Hva er jeg?",
-        svar: ["lys", "stearinlys", "adventslys", "lyset", "kubbelys"],
-        hint: "Du tenner meg med fyrstikk.",
-        seier: "Et lys. Det eneste som lyser opp tilværelsen min. Bortsett fra deg, tydeligvis."
+        dag: 21, type: "gate", tittel: "Gåten for dem som teller",
+        sporsmal: "Jeg finnes to ganger i «moment», én gang i «minutt», men ikke i det hele tatt i «tusen år». Hva er jeg?",
+        svar: ["bokstaven M", "m", "bokstav m"],
+        hint: "Det er ikke et tall. Tell bokstavene i hvert ord.",
+        seier: "Bokstaven M. Og du telte faktisk. Jeg er litt imponert, men det blir hos meg."
       },
       {
         dag: 22, type: "memory", tittel: "Julemaraton-memory", rader: 4, kolonner: 4,
